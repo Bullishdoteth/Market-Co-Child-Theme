@@ -2,53 +2,64 @@ document.addEventListener('DOMContentLoaded', function () {
     const containers = document.querySelectorAll('.marketco-category-scroll');
 
     containers.forEach(container => {
-        // Target inner Elementor flexbox wrapper if it exists, otherwise the container itself
+        // Prevent duplicate initialization
+        if (container.parentElement.classList.contains('marketco-scroll-wrapper')) return;
+
+        // Target Elementor's inner flex wrapper if present, otherwise the container itself
         const slider = container.querySelector(':scope > .e-con-inner') || container;
 
-        let isDown = false;
-        let startX;
-        let scrollLeft;
-        let hasDragged = false;
+        // Create outer wrapper so arrows stay fixed while content scrolls
+        const wrapper = document.createElement('div');
+        wrapper.className = 'marketco-scroll-wrapper';
+        container.parentNode.insertBefore(wrapper, container);
+        wrapper.appendChild(container);
 
-        slider.addEventListener('mousedown', (e) => {
-            // Only trigger on left-click
-            if (e.button !== 0) return;
-            isDown = true;
-            hasDragged = false;
-            slider.classList.add('is-dragging');
-            startX = e.pageX - slider.offsetLeft;
-            scrollLeft = slider.scrollLeft;
+        // Create Left & Right Buttons
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'marketco-nav-arrow prev is-hidden';
+        prevBtn.setAttribute('aria-label', 'Scroll left');
+        prevBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'marketco-nav-arrow next';
+        nextBtn.setAttribute('aria-label', 'Scroll right');
+        nextBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>';
+
+        wrapper.appendChild(prevBtn);
+        wrapper.appendChild(nextBtn);
+
+        // Scroll distance per click (approx. 3 category items)
+        const scrollStep = 276;
+
+        prevBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: -scrollStep, behavior: 'smooth' });
         });
 
-        slider.addEventListener('mouseleave', () => {
-            isDown = false;
-            slider.classList.remove('is-dragging');
+        nextBtn.addEventListener('click', () => {
+            slider.scrollBy({ left: scrollStep, behavior: 'smooth' });
         });
 
-        slider.addEventListener('mouseup', () => {
-            isDown = false;
-            slider.classList.remove('is-dragging');
-        });
-
-        slider.addEventListener('mousemove', (e) => {
-            if (!isDown) return;
-            e.preventDefault();
-            const x = e.pageX - slider.offsetLeft;
-            const walk = (x - startX) * 1.5; // Drag speed multiplier
+        // Show/hide arrows based on scroll position
+        const updateArrows = () => {
+            const maxScroll = slider.scrollWidth - slider.clientWidth;
             
-            // Flag as dragged if moved more than 5px so links don't accidentally open
-            if (Math.abs(walk) > 5) {
-                hasDragged = true;
+            // Hide both if all items already fit on screen
+            if (maxScroll <= 2) {
+                prevBtn.classList.add('is-hidden');
+                nextBtn.classList.add('is-hidden');
+                return;
             }
-            slider.scrollLeft = scrollLeft - walk;
-        });
 
-        // Prevent clicking a category link if the user was dragging
-        slider.addEventListener('click', (e) => {
-            if (hasDragged) {
-                e.preventDefault();
-                e.stopPropagation();
-            }
-        }, true);
+            prevBtn.classList.toggle('is-hidden', slider.scrollLeft <= 2);
+            nextBtn.classList.toggle('is-hidden', slider.scrollLeft >= maxScroll - 2);
+        };
+
+        slider.addEventListener('scroll', updateArrows, { passive: true });
+        window.addEventListener('resize', updateArrows);
+        
+        // Initial check after layout settles
+        setTimeout(updateArrows, 150);
     });
 });
