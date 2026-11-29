@@ -77,7 +77,7 @@
 @media (min-width: 1025px) {
     .marketco-nav-arrow {
         position: absolute !important;
-        top: 39px !important; /* Vertically centered with the 78px circles */
+        top: 42% !important; /* Centered vertically with the beige category cards */
         transform: translateY(-50%) !important;
         z-index: 20 !important;
         width: 34px !important;
