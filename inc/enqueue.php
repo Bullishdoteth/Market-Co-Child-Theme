@@ -58,6 +58,7 @@ function marketco_enqueue_assets() {
         'marketco-woocommerce' => '/assets/js/woocommerce.js',
         'marketco-hero'        => '/assets/js/hero.js',
         'marketco-footer'      => '/assets/js/footer.js',
+        "marketco-category-scroll" => "/assets/js/category-scroll.js",
     );
 
     foreach ( $scripts as $handle => $file ) {
