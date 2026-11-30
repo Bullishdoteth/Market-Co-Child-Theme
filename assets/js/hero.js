@@ -217,3 +217,40 @@
         initMarketcoHero();
     }
 })();
+
+// Hero JS
+// Hero Animation
+let marketcoIdx=0;
+const marketcoHero=document.getElementById('marketcoHero');
+const marketcoTrack=document.getElementById('marketcoTrack');
+const marketcoDots=document.getElementById('marketcoDots');
+let marketcoTimer;
+
+for(let i=0;i<5;i++){let b=document.createElement('button'); b.onclick=()=>marketcoGo(i); marketcoDots.appendChild(b);}
+
+function marketcoGo(i){
+    if(i<0) i=4; if(i>4) i=0;
+    marketcoIdx=i;
+    marketcoTrack.style.transform='translateX(-'+(marketcoIdx*100)+'%)';
+    [...marketcoDots.children].forEach((d,j)=>d.classList.toggle('active',j===marketcoIdx));
+}
+
+function marketcoStart(){
+    marketcoStop();
+    marketcoTimer=setInterval(()=>marketcoGo(marketcoIdx+1),5000);
+}
+
+function marketcoStop(){
+    clearInterval(marketcoTimer);
+}
+
+marketcoGo(0);
+marketcoStart();
+
+// Pause on hover, resume on leave
+marketcoHero.addEventListener('mouseenter', marketcoStop);
+marketcoHero.addEventListener('mouseleave', marketcoStart);
+
+// Also pause on touch for mobile
+marketcoHero.addEventListener('touchstart', marketcoStop);
+marketcoHero.addEventListener('touchend', marketcoStart);

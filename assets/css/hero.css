@@ -98,3 +98,51 @@
         width: 18px;
     }
 }
+
+
+/* Hero CSS */
+
+.marketco-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px
+}
+
+.marketco-track {
+    display: flex;
+    transition: transform .6s ease
+}
+
+.marketco-slide {
+    min-width: 100%
+}
+
+.marketco-slide>div {
+    width: 100% !important
+}
+
+.marketco-dots {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10
+}
+
+.marketco-dots button {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 0;
+    background: #ccc;
+    cursor: pointer;
+    padding: 0
+}
+
+.marketco-dots button.active {
+    background: #DB5112;
+    width: 24px;
+    border-radius: 20px
+}
