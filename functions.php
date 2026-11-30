@@ -23,6 +23,11 @@ function replace_menu_first_name_tag( $items, $args ) {
     }
     return $items;
 }
+// Redirect users to the login page after logout
+add_filter( 'logout_redirect', 'custom_loginpress_logout_redirect', 999, 3 );
+function custom_loginpress_logout_redirect( $redirect_to, $requested_redirect_to, $user ) {
+    return home_url( '/login/' );
+}
 
 
 /**
