@@ -1,0 +1,161 @@
+/* Main Add-ons Container */
+.mc-addons {
+    margin: 20px 0 !important;
+    padding: 18px !important;
+    background-color: #f9fafb !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 6px !important;
+    font-family: inherit !important;
+}
+
+/* Section Title ("Customize your order") */
+.mc-addons__title {
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    color: #111827 !important;
+    margin-bottom: 14px !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #e5e7eb !important;
+}
+
+/* Reset default browser fieldset styling */
+.mc-addon-group {
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+}
+
+/* Question Prompt ("How do you want it?") */
+.mc-addon-group__legend {
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+    margin-bottom: 10px !important;
+    padding: 0 !important;
+    display: block !important;
+    width: 100% !important;
+}
+
+/* Options Stack */
+.mc-addon-group__options {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+/* Individual Option Card */
+.mc-addon-option {
+    background-color: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    padding: 12px 14px !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer !important;
+}
+
+.mc-addon-option:hover {
+    border-color: #8c9e95 !important;
+    background-color: #fcfdfc !important;
+}
+
+/* Highlight entire card when radio input is checked */
+.mc-addon-option:has(.mc-addon-input:checked) {
+    border-color: #8c9e95 !important;
+    background-color: #f3f6f4 !important;
+    box-shadow: 0 0 0 1px #8c9e95 !important;
+}
+
+/* Label Flex Layout */
+.mc-addon-option__label {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
+    cursor: pointer !important;
+}
+
+/* Radio Button Styling */
+.mc-addon-input[type="radio"] {
+    accent-color: #8c9e95 !important;
+    width: 17px !important;
+    height: 17px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+
+/* Option Name & Price Row */
+.mc-addon-option__text {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex: 1 !important;
+    gap: 12px !important;
+}
+
+.mc-addon-option__name {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #111827 !important;
+}
+
+/* Price Pill Badge */
+.mc-addon-option__price {
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #4b5563 !important;
+    background-color: #f3f4f6 !important;
+    padding: 3px 8px !important;
+    border-radius: 4px !important;
+    white-space: nowrap !important;
+}
+
+.mc-addon-option:has(.mc-addon-input:checked) .mc-addon-option__price {
+    background-color: #8c9e95 !important;
+    color: #ffffff !important;
+}
+
+/* Option Description */
+.mc-addon-option__description {
+    display: block !important;
+    font-size: 12.5px !important;
+    color: #6b7280 !important;
+    margin-top: 4px !important;
+    padding-left: 27px !important; /* Aligns cleanly under the option name */
+    line-height: 1.4 !important;
+}
+
+/* Error Message */
+.mc-addon-group__error {
+    color: #dc2626 !important;
+    font-size: 13px !important;
+    margin: 6px 0 0 0 !important;
+}
+
+.mc-addon-group__error:empty {
+    display: none !important;
+}
+
+/* Total Price Bar */
+.mc-addons__total {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    margin-top: 16px !important;
+    padding-top: 14px !important;
+    border-top: 1px solid #e5e7eb !important;
+}
+
+.mc-addons__total-label {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+}
+
+.mc-addons__total-price {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}

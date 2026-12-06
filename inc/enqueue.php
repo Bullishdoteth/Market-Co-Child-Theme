@@ -35,6 +35,7 @@ function marketco_enqueue_assets() {
         'marketco-fibosearch'  => '/assets/css/fiboSearch.css',
         'marketco-checkout'    => '/assets/css/checkout.css',
         'marketco-product-page' => '/assets/css/product-page.css',
+        'marketco-addons' => '/assets/css/addons.css',
     );
 
     foreach ( $styles as $handle => $file ) {
