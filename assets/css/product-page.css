@@ -1,0 +1,88 @@
+/* PRODUCT PAGE STYLING */
+/* Force the wrapper to flex horizontally */
+.e-atc-qty-button-holder {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+/* Override the 100% width on the quantity box */
+.e-atc-qty-button-holder .quantity {
+    display: inline-flex !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: fit-content !important;
+    margin: 0 !important;
+    border: 1px solid #d1d5db !important;
+    border-radius: 4px !important;
+    background-color: #ffffff !important;
+    overflow: hidden !important;
+}
+
+/* Hide screen-reader text */
+.e-atc-qty-button-holder .screen-reader-text {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+}
+
+/* Override the full-width input field */
+.e-atc-qty-button-holder .quantity input.qty {
+    width: 44px !important;
+    min-width: 44px !important;
+    height: 46px !important;
+    text-align: center !important;
+    border: none !important;
+    background: transparent !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    -moz-appearance: textfield !important;
+}
+
+/* Hide default number arrows */
+.e-atc-qty-button-holder .quantity input.qty::-webkit-outer-spin-button,
+.e-atc-qty-button-holder .quantity input.qty::-webkit-inner-spin-button {
+    -webkit-appearance: none !important;
+    margin: 0 !important;
+}
+
+/* Custom - and + buttons (ready for when you add the JS) */
+.qty-btn {
+    width: 38px !important;
+    height: 46px !important;
+    background-color: #f9fafb !important;
+    border: none !important;
+    font-size: 18px !important;
+    font-weight: 500 !important;
+    color: #374151 !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: background-color 0.2s ease !important;
+}
+
+.qty-btn:hover {
+    background-color: #e5e7eb !important;
+}
+
+/* Make the Add to Cart button fill the remaining space while keeping your theme's color */
+.e-atc-qty-button-holder .single_add_to_cart_button {
+    flex: 1 !important;
+    width: auto !important;
+    height: 48px !important; /* Matches quantity height + 2px border */
+    margin: 0 !important;
+    border-radius: 4px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}

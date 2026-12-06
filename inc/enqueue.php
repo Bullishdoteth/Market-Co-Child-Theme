@@ -34,6 +34,7 @@ function marketco_enqueue_assets() {
         'marketco-menu-cart'   => '/assets/css/menu-cart.css',
         'marketco-fibosearch'  => '/assets/css/fiboSearch.css',
         'marketco-checkout'    => '/assets/css/checkout.css',
+        'marketco-product-page' => '/assets/css/product-page.css',
     );
 
     foreach ( $styles as $handle => $file ) {
@@ -60,6 +61,7 @@ function marketco_enqueue_assets() {
         'marketco-footer'      => '/assets/js/footer.js',
         "marketco-category-scroll" => "/assets/js/category-scroll.js",
         "marketco-product-scroll" => "/assets/js/product-scroll.js",
+        "marketco-product-page" => "/assets/js/product-page.js",
     );
 
     foreach ( $scripts as $handle => $file ) {
